@@ -206,7 +206,7 @@
                         @if (in_array(Auth::user()->id, [1, 3]))
                         <div class="mb-3">
                             <label class="form-label">Pembuat:</label>
-                            <input class="form-control" value="{{ $data->pic_nik }} | {{ $data->pic_name }}" readonly>
+                            <input class="form-control" value="{{ $data->pic_nik }} | {{ $data->pic_name }} | {{ $data->nama_departemen_pelapor }}" readonly>
                          </div>
                         @endif
 

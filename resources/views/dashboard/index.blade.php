@@ -1530,6 +1530,7 @@
                         ['name' => 'Inspeksi Pit Stop', 'route' => 'inspeksi.pitstop'],
                         ['name' => 'Inspeksi Pembuatan - Pengangkutan Lumpur', 'route' => 'inspeksi.pengangkutanlumpur'],
                         ['name' => 'Inspeksi Penimbunan Material di Kolam Lumpur', 'route' => 'inspeksi.penimbunandikolamlumpur'],
+                        ['name' => 'Inspeksi Penimbunan Dump Truck & HD', 'route' => 'inspeksi.dthd'],
                     ]],
                     ['title' => 'Fasilitas & Lingkungan', 'items' => [
                         ['name' => 'Inspeksi Area Workshop', 'route' => 'inspeksi.workshop'],

@@ -360,6 +360,7 @@ class HazardReportController extends Controller
         ->leftJoin('users as us4', 'hz.penerima', 'us4.nik')
         ->leftJoin('ref_shift as sh', 'hz.shift', 'sh.id')
         ->leftJoin('ref_departemen as dep', 'hz.departemen', 'dep.id')
+        ->leftJoin('ref_departemen as dep2', 'us2.departemen_id', 'dep2.id')
         ->select(
             'hz.id',
             'hz.uuid',
@@ -373,6 +374,7 @@ class HazardReportController extends Controller
             'hz.perusahaan',
             'hz.departemen',
             'dep.keterangan as nama_departemen',
+            'dep2.keterangan as nama_departemen_pelapor',
             'hz.tanggal_pelaporan',
             'hz.lokasi',
             'hz.bahaya',
