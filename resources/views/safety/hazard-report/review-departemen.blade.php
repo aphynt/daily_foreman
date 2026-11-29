@@ -439,13 +439,13 @@
 
                         <div class="mb-3">
                             <label class="form-label">Catatan Penerima / Tindak Lanjut</label>
-                            <textarea name="catatan_verified_penerima" class="form-control">{{ old('catatan_verified_penerima', $data->catatan_verified_penerima) }}</textarea>
+                            <textarea name="catatan_verified_penerima" class="form-control" required>{{ old('catatan_verified_penerima', $data->catatan_verified_penerima) }}</textarea>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Upload Dokumentasi Perbaikan 1</label>
-                                <input type="file" name="dokumentasi_perbaikan_1" class="form-control" accept="image/*">
+                                <input type="file" name="dokumentasi_perbaikan_1" class="form-control" accept="image/*" required>
                             </div>
 
                             <div class="col-md-6 mb-3">

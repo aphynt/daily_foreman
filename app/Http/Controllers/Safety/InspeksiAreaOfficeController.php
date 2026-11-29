@@ -542,7 +542,181 @@ class InspeksiAreaOfficeController extends Controller
             }
             
         }
+        
 
         return view('inspeksi.area-office.preview', compact('sp'));
     }
+
+    public function cetak($uuid)
+    {
+        $sp = DB::table('se_inspeksi_areaoffice as sp')
+        ->leftJoin('users as us', 'sp.pic', '=', 'us.id')
+        ->leftJoin('ref_region as ar', 'sp.pit', '=', 'ar.id')
+        ->leftJoin('users as us1', 'sp.inspektor1', '=', 'us1.nik')
+        ->leftJoin('users as us2', 'sp.inspektor2', '=', 'us2.nik')
+        ->leftJoin('users as us3', 'sp.inspektor3', '=', 'us3.nik')
+        ->leftJoin('users as us4', 'sp.inspektor4', '=', 'us4.nik')
+        ->leftJoin('users as us5', 'sp.inspektor5', '=', 'us5.nik')
+        ->leftJoin('users as us6', 'sp.inspektor6', '=', 'us6.nik')
+        ->leftJoin('users as us7', 'sp.inspektor7', '=', 'us7.nik')
+        ->leftJoin('users as us9', 'sp.penanggungjawab', '=', 'us9.nik')
+        ->select(
+            'sp.*',
+            'sp.pic as pic_id',
+            'us.name as pic',
+            'us.nik as nik_pic',
+            DB::raw('CONVERT(varchar, sp.created_at, 120) as tanggal_pembuatan'),
+            'sp.statusenabled',
+            'sp.nama_lokasi',
+            'ar.keterangan as pit',
+            'sp.inspektor1 as nik_inspektor1',
+            'us1.name as nama_inspektor1',
+            'us1.position as jabatan_inspektor1',
+            'sp.inspektor2 as nik_inspektor2',
+            'us2.name as nama_inspektor2',
+            'us2.position as jabatan_inspektor2',
+            'sp.inspektor3 as nik_inspektor3',
+            'us3.name as nama_inspektor3',
+            'us3.position as jabatan_inspektor3',
+            'sp.inspektor4 as nik_inspektor4',
+            'us4.name as nama_inspektor4',
+            'us4.position as jabatan_inspektor4',
+            'sp.inspektor5 as nik_inspektor5',
+            'us5.name as nama_inspektor5',
+            'us5.position as jabatan_inspektor5',
+            'sp.inspektor6 as nik_inspektor6',
+            'us6.name as nama_inspektor6',
+            'us6.position as jabatan_inspektor6',
+            'sp.inspektor7 as nik_inspektor7',
+            'us7.name as nama_inspektor7',
+            'us7.position as jabatan_inspektor7',
+            'sp.penanggungjawab as nik_penanggungjawab',
+            'us9.name as nama_penanggungjawab',
+            'sp.verified_penanggungjawab',
+            'sp.tanggal_inspeksi',
+        )
+        ->where('sp.statusenabled', true)
+        ->where('sp.uuid', $uuid)->first();
+
+        if($sp == null){
+            return redirect()->back()->with('info', 'Maaf, data tidak ditemukan');
+        }else {
+            $item = $sp;
+
+            $qrTempFolder = storage_path('app/public/qr-temp');
+            if (!File::exists($qrTempFolder)) {
+                File::makeDirectory($qrTempFolder, 0755, true);
+            }
+
+            if ($item->verified_inspektor1 != null) {
+                $fileName = 'verified_inspektor1' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(150)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor1)]), $filePath);
+
+                $item->verified_inspektor1 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor1 = null;
+            }
+
+            if ($item->verified_inspektor2 != null) {
+                $fileName = 'verified_inspektor2' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(250)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor2)]), $filePath);
+
+                $item->verified_inspektor2 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor2 = null;
+            }
+
+            if ($item->verified_inspektor3 != null) {
+                $fileName = 'verified_inspektor3' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(350)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor3)]), $filePath);
+
+                $item->verified_inspektor3 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor3 = null;
+            }
+
+            if ($item->verified_inspektor4 != null) {
+                $fileName = 'verified_inspektor4' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(450)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor4)]), $filePath);
+
+                $item->verified_inspektor4 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor4 = null;
+            }
+
+            if ($item->verified_inspektor5 != null) {
+                $fileName = 'verified_inspektor5' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(550)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor5)]), $filePath);
+
+                $item->verified_inspektor5 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor5 = null;
+            }
+
+            if ($item->verified_inspektor6 != null) {
+                $fileName = 'verified_inspektor6' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(660)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor6)]), $filePath);
+
+                $item->verified_inspektor6 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor6 = null;
+            }
+
+            if ($item->verified_inspektor7 != null) {
+                $fileName = 'verified_inspektor7' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(660)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor7)]), $filePath);
+
+                $item->verified_inspektor7 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor7 = null;
+            }
+
+            if ($item->verified_inspektor8 != null) {
+                $fileName = 'verified_inspektor8' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(660)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor8)]), $filePath);
+
+                $item->verified_inspektor8 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor8 = null;
+            }
+            
+        }
+        
+
+        return view('inspeksi.area-office.cetak', compact('sp'));
+    }
+
+
 }
