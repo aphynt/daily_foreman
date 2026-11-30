@@ -103,6 +103,7 @@ use App\Http\Controllers\Workshop\KLKHPITController;
 
 use App\Http\Controllers\Engineering\KLKHAreaBlastingController;
 use App\Http\Controllers\Engineering\KLKHPekerjaanGeneralController;
+use App\Http\Controllers\Engineering\InspeksiDrillingBlastingController;
 
 use App\Http\Controllers\Dewatering\KLKHDewateringController;
 use App\Http\Controllers\Dewatering\InspeksiInternalAreaSumpController;
@@ -252,6 +253,7 @@ Route::group(['middleware' => ['auth']], function(){
     Route::get('/hazard-report/index', [HazardReportController::class, 'index'])->name('hazard-report.index')->middleware('canAccess');
     Route::get('/hazard-report/insert', [HazardReportController::class, 'insert'])->name('hazard-report.insert')->middleware('canAccess');
     Route::post('/hazard-report/post', [HazardReportController::class, 'post'])->name('hazard-report.post');
+    Route::get('/hazard-report/cetak/{uuid}', [HazardReportController::class, 'cetak'])->name('hazard-report.cetak');
     Route::get('/hazard-report/review/{uuid}', [HazardReportController::class, 'review'])->name('hazard-report.review');
     Route::put('/hazard-report/update/{uuid}', [HazardReportController::class, 'update'])->name('hazard-report.update');
     Route::get('/hazard-report/delete/{uuid}', [HazardReportController::class, 'delete'])->name('hazard-report.delete');
@@ -868,6 +870,16 @@ Route::group(['middleware' => ['auth']], function(){
     Route::get('/inspeksi/dthd/bundlepdf', [InspeksiDTHDController::class, 'bundlepdf'])->name('inspeksi.dthd.bundlepdf');
     Route::get('/inspeksi/dthd/cetak/{uuid}', [InspeksiDTHDController::class, 'cetak'])->name('inspeksi.dthd.cetak');
     Route::get('/inspeksi/dthd/download/{uuid}', [InspeksiDTHDController::class, 'download'])->name('inspeksi.dthd.download');
+
+    //Inspeksi DT & HD
+    Route::get('/inspeksi/drillingblasting', [InspeksiDrillingBlastingController::class, 'index'])->name('inspeksi.drillingblasting');
+    Route::get('/inspeksi/drillingblasting/insert', [InspeksiDrillingBlastingController::class, 'insert'])->name('inspeksi.drillingblasting.insert')->middleware('canAccess');
+    Route::post('/inspeksi/drillingblasting/post', [InspeksiDrillingBlastingController::class, 'post'])->name('inspeksi.drillingblasting.post');
+    Route::get('/inspeksi/drillingblasting/delete/{uuid}', [InspeksiDrillingBlastingController::class, 'delete'])->name('inspeksi.drillingblasting.delete');
+    Route::get('/inspeksi/drillingblasting/preview/{uuid}', [InspeksiDrillingBlastingController::class, 'preview'])->name('inspeksi.drillingblasting.preview');
+    Route::get('/inspeksi/drillingblasting/bundlepdf', [InspeksiDrillingBlastingController::class, 'bundlepdf'])->name('inspeksi.drillingblasting.bundlepdf');
+    Route::get('/inspeksi/drillingblasting/cetak/{uuid}', [InspeksiDrillingBlastingController::class, 'cetak'])->name('inspeksi.drillingblasting.cetak');
+    Route::get('/inspeksi/drillingblasting/download/{uuid}', [InspeksiDrillingBlastingController::class, 'download'])->name('inspeksi.drillingblasting.download');
 
 
     //Inspeksi Sump

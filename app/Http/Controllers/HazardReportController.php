@@ -427,6 +427,70 @@ class HazardReportController extends Controller
 
     }
 
+    public function cetak($uuid)
+    {
+
+        $shift = Shift::where('statusenabled', true)->get();
+        $dep = Departemen::where('statusenabled', true)->get();
+
+        $data = DB::table('se_hazard_report as hz')
+        ->leftJoin('users as us1', 'hz.pic', 'us1.id')
+        ->leftJoin('users as us2', 'hz.pelapor', 'us2.nik')
+        ->leftJoin('users as us3', 'hz.scc', 'us3.nik')
+        ->leftJoin('users as us4', 'hz.penerima', 'us4.nik')
+        ->leftJoin('ref_shift as sh', 'hz.shift', 'sh.id')
+        ->leftJoin('ref_departemen as dep', 'hz.departemen', 'dep.id')
+        ->leftJoin('ref_departemen as dep2', 'us2.departemen_id', 'dep2.id')
+        ->select(
+            'hz.id',
+            'hz.uuid',
+            'us1.nik as pic_nik',
+            'us1.name as pic_name',
+            'hz.statusenabled',
+            'hz.no_inspeksi',
+            'hz.kepada',
+            'hz.shift as shift_id',
+            'sh.keterangan as shift',
+            'hz.perusahaan',
+            'hz.departemen',
+            'dep.keterangan as nama_departemen',
+            'dep2.keterangan as nama_departemen_pelapor',
+            'hz.tanggal_pelaporan',
+            'hz.lokasi',
+            'hz.bahaya',
+            'hz.risiko',
+            'hz.tindakan_perbaikan',
+            'hz.tingkat_risiko',
+            'hz.kategori_bahaya',
+            'hz.type_bahaya',
+            'hz.pengendalian_awal',
+            'hz.status',
+            'hz.dokumentasi_1',
+            'hz.dokumentasi_2',
+            'hz.pelapor as nik_pelapor',
+            'us2.name as nama_pelapor',
+            'hz.scc as nik_scc',
+            'us3.name as nama_scc',
+            'hz.verified_scc',
+            'hz.catatan_verified_scc',
+            'hz.verified_datetime_scc',
+            'hz.penerima as nik_penerima',
+            'us4.name as nama_penerima',
+            'hz.verified_penerima',
+            'hz.catatan_verified_penerima',
+            'hz.verified_datetime_penerima',
+            'hz.created_at',
+            'hz.dokumentasi_perbaikan_1',
+            'hz.dokumentasi_perbaikan_2',
+            'hz.detail_temuan',
+        )
+        ->where('hz.statusenabled', true)
+        ->where('hz.uuid', $uuid)->first();
+
+        return view('safety.hazard-report.cetak', compact('data'));
+
+    }
+
     public function updateDepartemen(Request $request, $uuid)
     {
 
@@ -662,6 +726,8 @@ class HazardReportController extends Controller
                     $verificationNumber = RefConf::where('id', 21)->value('value');
                 }else if($request->departemen == 17){
                     $verificationNumber = RefConf::where('id', 22)->value('value');
+                }else if($request->departemen == 23){
+                    $verificationNumber = RefConf::where('id', 38)->value('value');
                 }else if($request->departemen == 9){
                     $verificationNumber = RefConf::where('id', 24)->value('value');
                 }else if($request->departemen == 14 && $request->perusahaan == 'PT. ABM'){

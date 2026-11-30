@@ -229,6 +229,58 @@
         font-weight: 500;
     }
 
+    .print-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 42px;
+        padding: 0 18px;
+        border: 1px solid #174a7e;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #1e5b91 0%, #123d68 100%);
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .15px;
+        box-shadow: 0 3px 8px rgba(18, 61, 104, .18);
+        transition: all .2s ease;
+        white-space: nowrap;
+    }
+
+    .print-btn i {
+        font-size: 14px;
+    }
+
+    .print-btn:hover {
+        background: linear-gradient(135deg, #174a7e 0%, #0d3155 100%);
+        border-color: #0d3155;
+        color: #fff;
+        box-shadow: 0 5px 12px rgba(18, 61, 104, .25);
+        transform: translateY(-1px);
+    }
+
+    .print-btn:focus,
+    .print-btn:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, .22);
+        outline-offset: 2px;
+        color: #fff;
+    }
+
+    .print-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 5px rgba(18, 61, 104, .18);
+    }
+
+    @media (max-width: 576px) {
+        .print-btn {
+            min-height: 40px;
+            padding: 0 13px;
+            font-size: 12px;
+        }
+    }
+
     [data-pc-theme="dark"] .hazard-checklist-card,
     [data-bs-theme="dark"] .hazard-checklist-card {
         background: #212936;
@@ -336,6 +388,9 @@
                            class="btn btn-outline-secondary d-flex align-items-center gap-2 px-3 py-2 rounded">
                             <i class="fas fa-arrow-left"></i>
                             Kembali
+                        </a>
+                        <a href="{{ route('hazard-report.cetak', $data->uuid) }}" target="_blank" class="print-btn">
+                            <i class="fas fa-print me-1"></i> Cetak/Download
                         </a>
                     </div>
                 </div>

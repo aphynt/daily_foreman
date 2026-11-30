@@ -722,6 +722,8 @@ MSG;
                     $verificationNumber = RefConf::where('id', 21)->value('value');
                 }else if($request->pic == 17){
                     $verificationNumber = RefConf::where('id', 22)->value('value');
+                }else if($request->pic == 23){
+                    $verificationNumber = RefConf::where('id', 38)->value('value');
                 }else if($request->pic == 9){
                     $verificationNumber = RefConf::where('id', 24)->value('value');
                 }
