@@ -98,7 +98,8 @@ class InspeksiDisposalController extends Controller
             });
         }
 
-
+        $dp = $baseQuery->get();
+        
         return view('inspeksi.disposal.index', compact('dp'));
     }
 

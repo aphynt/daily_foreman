@@ -97,6 +97,8 @@ class InspeksiFrontLoadingController extends Controller
             });
         }
 
+        $fl = $baseQuery->get();
+
 
         return view('inspeksi.front-loading.index', compact('fl'));
     }

@@ -97,6 +97,8 @@ class InspeksiJalanTambangController extends Controller
             });
         }
 
+        $jt = $baseQuery->get();
+
 
         return view('inspeksi.jalan-tambang.index', compact('jt'));
     }
