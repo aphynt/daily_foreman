@@ -1532,6 +1532,7 @@
                         ['name' => 'Inspeksi Penimbunan Material di Kolam Lumpur', 'route' => 'inspeksi.penimbunandikolamlumpur'],
                         ['name' => 'Inspeksi Penimbunan Dump Truck & HD', 'route' => 'inspeksi.dthd'],
                         ['name' => 'Inspeksi Kegiatan Drilling & Blasting', 'route' => 'inspeksi.drillingblasting'],
+                        ['name' => 'Inspeksi Persiapan Peledakan', 'route' => 'inspeksi.persiapanpeledakan'],
                     ]],
                     ['title' => 'Fasilitas & Lingkungan', 'items' => [
                         ['name' => 'Inspeksi Area Workshop', 'route' => 'inspeksi.workshop'],

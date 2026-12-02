@@ -104,6 +104,7 @@ use App\Http\Controllers\Workshop\KLKHPITController;
 use App\Http\Controllers\Engineering\KLKHAreaBlastingController;
 use App\Http\Controllers\Engineering\KLKHPekerjaanGeneralController;
 use App\Http\Controllers\Engineering\InspeksiDrillingBlastingController;
+use App\Http\Controllers\Engineering\InspeksiPersiapanPeledakanController;
 
 use App\Http\Controllers\Dewatering\KLKHDewateringController;
 use App\Http\Controllers\Dewatering\InspeksiInternalAreaSumpController;
@@ -871,7 +872,7 @@ Route::group(['middleware' => ['auth']], function(){
     Route::get('/inspeksi/dthd/cetak/{uuid}', [InspeksiDTHDController::class, 'cetak'])->name('inspeksi.dthd.cetak');
     Route::get('/inspeksi/dthd/download/{uuid}', [InspeksiDTHDController::class, 'download'])->name('inspeksi.dthd.download');
 
-    //Inspeksi DT & HD
+    //Inspeksi Drilling & Blasting
     Route::get('/inspeksi/drillingblasting', [InspeksiDrillingBlastingController::class, 'index'])->name('inspeksi.drillingblasting');
     Route::get('/inspeksi/drillingblasting/insert', [InspeksiDrillingBlastingController::class, 'insert'])->name('inspeksi.drillingblasting.insert')->middleware('canAccess');
     Route::post('/inspeksi/drillingblasting/post', [InspeksiDrillingBlastingController::class, 'post'])->name('inspeksi.drillingblasting.post');
@@ -880,6 +881,20 @@ Route::group(['middleware' => ['auth']], function(){
     Route::get('/inspeksi/drillingblasting/bundlepdf', [InspeksiDrillingBlastingController::class, 'bundlepdf'])->name('inspeksi.drillingblasting.bundlepdf');
     Route::get('/inspeksi/drillingblasting/cetak/{uuid}', [InspeksiDrillingBlastingController::class, 'cetak'])->name('inspeksi.drillingblasting.cetak');
     Route::get('/inspeksi/drillingblasting/download/{uuid}', [InspeksiDrillingBlastingController::class, 'download'])->name('inspeksi.drillingblasting.download');
+
+    //Inspeksi Persiapan Peledakan
+    Route::get('/inspeksi/persiapanpeledakan', [InspeksiPersiapanPeledakanController::class, 'index'])->name('inspeksi.persiapanpeledakan');
+    Route::get('/inspeksi/persiapanpeledakan/insert', [InspeksiPersiapanPeledakanController::class, 'insert'])->name('inspeksi.persiapanpeledakan.insert')->middleware('canAccess');
+    Route::post('/inspeksi/persiapanpeledakan/post', [InspeksiPersiapanPeledakanController::class, 'post'])->name('inspeksi.persiapanpeledakan.post');
+    Route::get('/inspeksi/persiapanpeledakan/delete/{uuid}', [InspeksiPersiapanPeledakanController::class, 'delete'])->name('inspeksi.persiapanpeledakan.delete');
+    Route::get('/inspeksi/persiapanpeledakan/preview/{uuid}', [InspeksiPersiapanPeledakanController::class, 'preview'])->name('inspeksi.persiapanpeledakan.preview');
+    Route::get('/inspeksi/persiapanpeledakan/bundlepdf', [InspeksiPersiapanPeledakanController::class, 'bundlepdf'])->name('inspeksi.persiapanpeledakan.bundlepdf');
+    Route::get('/inspeksi/persiapanpeledakan/cetak/{uuid}', [InspeksiPersiapanPeledakanController::class, 'cetak'])->name('inspeksi.persiapanpeledakan.cetak');
+    Route::get('/inspeksi/persiapanpeledakan/download/{uuid}', [InspeksiPersiapanPeledakanController::class, 'download'])->name('inspeksi.persiapanpeledakan.download');
+    Route::post('/inspeksi/persiapanpeledakan/verified/all/{uuid}', [InspeksiPersiapanPeledakanController::class, 'verifiedAll'])->name('inspeksi.persiapanpeledakan.verified.all');
+    Route::post('/inspeksi/persiapanpeledakan/verified/pengawas/{uuid}', [InspeksiPersiapanPeledakanController::class, 'verifiedPengawas'])->name('inspeksi.persiapanpeledakan.verified.pengawas');
+    Route::post('/inspeksi/persiapanpeledakan/verified/diketahui/{uuid}', [InspeksiPersiapanPeledakanController::class, 'verifiedDiketahui'])->name('inspeksi.persiapanpeledakan.verified.diketahui');
+    Route::post('/inspeksi/persiapanpeledakan/verified/disetujui/{uuid}', [InspeksiPersiapanPeledakanController::class, 'verifiedDisetujui'])->name('inspeksi.persiapanpeledakan.verified.disetujui');
 
 
     //Inspeksi Sump

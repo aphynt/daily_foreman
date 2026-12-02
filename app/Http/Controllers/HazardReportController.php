@@ -121,7 +121,37 @@ class HazardReportController extends Controller
         }
 
         if ($request->filled('status')) {
-            $hazard->where('status', $request->status);
+
+            if (Auth::user()->id == 3) {
+
+                if ($request->status == 'need_review') {
+                    $hazard->where('hz.status', 0)
+                        ->whereNull('hz.verified_scc');
+                }
+
+                elseif ($request->status == 'open') {
+                    $hazard->where('hz.status', 1)
+                        ->where('hz.verified_scc', 'accept');
+                }
+
+                elseif ($request->status == 'need_review_safety') {
+                    $hazard->where('hz.status', 2)
+                        ->whereNull('hz.verified_scc');
+                }
+
+                elseif ($request->status == 'closed') {
+                    $hazard->where('hz.status', 2)
+                        ->where('hz.verified_scc', 'accept');
+                }
+
+                elseif ($request->status == 'reject') {
+                    $hazard->where('hz.verified_scc', 'reject');
+                }
+
+            } else {
+                $hazard->where('hz.status', $request->status);
+
+            }
         }
 
         if ($request->filled('departemen')) {

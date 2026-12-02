@@ -6,10 +6,7 @@ use Illuminate\Support\Facades\Http;
 
 class WhatsAppController extends Controller
 {
-    /**
-     * Kirim pesan WhatsApp.
-     * Bisa dipanggil dari controller lain.
-     */
+
     public function sendMessage($number, $message)
     {
         $apiKey = 'DoapL3e58i7xSyX8hYG22SuQNrVjB8';
@@ -42,31 +39,41 @@ class WhatsAppController extends Controller
         }
     }
 
+    
     public function sendMessageImage($number, $message, $image)
     {
-        $apiKey = 'DoapL3e58i7xSyX8hYG22SuQNrVjB8';
-        $url = 'https://wa.ahmadfadillah.my.id/send-media';
-        $params = [
-            'api_key' => $apiKey,
-            'sender' => config('app.senderwhatsapp'),
-            'number' => $number,
-            'media_type' => 'image',
-            'caption' => $message,
-            'url' => $image
-        ];
-
+        $apiKey = 'whatspp-ok';
+        $url = 'http://10.72.4.208:3000/api/wa/send-image';
         try {
-            $response = Http::post($url, $params);
-
-            if ($response->successful()) {
-                return $response->json();
-            } else {
+            $imagePath = $image;
+            if (!file_exists($imagePath)) {
                 return [
                     'status' => 'error',
-                    'message' => 'Gagal mengirim pesan',
-                    'details' => $response->body()
+                    'message' => 'File gambar tidak ditemukan'
                 ];
             }
+            $response = Http::withHeaders([
+                'X-API-Key' => $apiKey,
+            ])
+            ->attach(
+                'photo',
+                file_get_contents($imagePath),
+                basename($imagePath)
+            )
+            ->post($url, [
+                'number' => $number,
+                'caption' => $message ?? '',
+            ]);
+            if ($response->successful()) {
+                return $response->json();
+            }
+            return [
+                'status' => 'error',
+                'message' => 'Gagal mengirim gambar',
+                'http_code' => $response->status(),
+                'details' => $response->body()
+            ];
+
         } catch (\Exception $e) {
             return [
                 'status' => 'error',
@@ -75,4 +82,5 @@ class WhatsAppController extends Controller
             ];
         }
     }
+
 }

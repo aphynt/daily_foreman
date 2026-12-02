@@ -200,14 +200,21 @@
                                         </select>
 
                                         <span class="input-group-text">Status</span>
-                                        <select
-                                            name="status"
-                                            class="form-select form-select-sm"
-                                            style="max-width: 150px;"
-                                        >
-                                            <option value="" {{ request()->filled('status') ? '' : 'selected' }}>All</option>
-                                            <option value="1" {{ request('status') == '1' ? 'selected' : '' }}>Open</option>
-                                            <option value="2" {{ request('status') == '2' ? 'selected' : '' }}>Close</option>
+                                        <select name="status" class="form-select form-select-sm" style="max-width: 180px;">
+                                            @if (Auth::user()->id == 3)
+                                                <option value="" {{ request('status') == '' ? 'selected' : '' }}>All</option>
+                                                <option value="open" {{ request('status') == 'open' ? 'selected' : '' }}>Open</option>
+                                                <option value="closed" {{ request('status') == 'closed' ? 'selected' : '' }}>Closed</option>
+                                                <option value="need_review" {{ request('status') == 'need_review' ? 'selected' : '' }}>Need Review</option>
+                                                <option value="need_review_safety" {{ request('status') == 'need_review_safety' ? 'selected' : '' }}>Need Review Safety</option>
+                                                <option value="reject" {{ request('status') == 'reject' ? 'selected' : '' }}>Reject</option>
+                                            @else
+
+                                                <option value="" {{ request('status') == '' ? 'selected' : '' }}>All</option>
+                                                <option value="1" {{ request('status') == '1' ? 'selected' : '' }}>Open</option>
+                                                <option value="2" {{ request('status') == '2' ? 'selected' : '' }}>Close</option>
+
+                                            @endif
                                         </select>
 
                                         <button type="submit" class="btn btn-primary btn-sm">Tampilkan</button>
@@ -310,13 +317,21 @@
                         value="{{ request('rangeEnd') }}">
                 </div>
 
-                <select
-                    class="form-select"
-                    name="status">
+                <select class="form-select" name="status">
 
-                    <option value="">Semua Status</option>
-                    <option value="1" {{ request('status')=='1'?'selected':'' }}>Open</option>
-                    <option value="2" {{ request('status')=='2'?'selected':'' }}>Close</option>
+                    @if (Auth::user()->id == 3)
+                        <option value="">All</option>
+                        <option value="open" {{ request('status') == 'open' ? 'selected' : '' }}>Open</option>
+                        <option value="closed" {{ request('status') == 'closed' ? 'selected' : '' }}>Closed</option>
+                        <option value="need_review" {{ request('status') == 'need_review' ? 'selected' : '' }}>Need Review</option>
+                        <option value="need_review_safety" {{ request('status') == 'need_review_safety' ? 'selected' : '' }}>Need Review Safety</option>
+                        <option value="reject" {{ request('status') == 'reject' ? 'selected' : '' }}>Reject</option>
+
+                    @else
+                        <option value="">All</option>
+                        <option value="1" {{ request('status') == '1' ? 'selected' : '' }}>Open</option>
+                        <option value="2" {{ request('status') == '2' ? 'selected' : '' }}>Close</option>
+                    @endif
 
                 </select>
 
