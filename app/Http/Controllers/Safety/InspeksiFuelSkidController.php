@@ -94,16 +94,8 @@ class InspeksiFuelSkidController extends Controller
     public function insert()
     {
 
-        $inspektor = User::where(function ($query) {
-        $query->whereIn('role', ['FOREMAN', 'SUPERVISOR', 'SUPERINTENDENT', 'MANAGEMENT'])
-                ->orWhereIn('id', [
-                    8043, 8044, 8045, 8046, 8047, 8048, 8049,
-                    8050, 8051, 8052, 8053, 8054, 8055, 8056, 8058, 8059, 8062,
-                    8063, 8066, 8067, 8068, 8069, 8070
-                ]);
-        })
-        ->where('statusenabled', true)
-        ->orderBy('name')->get();
+        $inspektor = User::where('departemen_id', 7)
+        ->whereIn('role', ['FOREMAN', 'SUPERVISOR', 'SUPERINTENDENT'])->where('statusenabled', true)->get();
 
         $users = [
             'inspektor' => $inspektor,
@@ -392,7 +384,7 @@ class InspeksiFuelSkidController extends Controller
                 'date_verified_dibuat'     => Carbon::now(),
 
                 'diperiksa'                    => $data['diperiksa'] ?? null,
-                'verified_diperiksa'           => $data['verified_diperiksa'] ?? null,
+                'verified_diperiksa'           => $data['diperiksa'] ?? null,
                 'catatan_verified_diperiksa'   => $data['catatan_verified_diperiksa'] ?? null,
                 'date_verified_diperiksa'      => $data['date_verified_diperiksa'] ?? null,
                 'dokumentasi_1' => $dokumentasi['dokumentasi_1'],
@@ -485,5 +477,68 @@ class InspeksiFuelSkidController extends Controller
         }
 
         return view('inspeksi.fuel-skid.preview', compact('fs'));
+    }
+
+    public function cetak($uuid)
+    {
+        $fs = DB::table('se_inspeksi_fuelskid as fs')
+        ->leftJoin('users as us', 'fs.pic', '=', 'us.id')
+        ->leftJoin('users as us1', 'fs.dibuat', '=', 'us1.nik')
+        ->leftJoin('users as us2', 'fs.diperiksa', '=', 'us2.nik')
+        ->select(
+            'fs.*',
+            'fs.pic as pic_id',
+            'us.name as pic',
+            'us.nik as nik_pic',
+            DB::raw('CONVERT(varchar, fs.created_at, 120) as tanggal_pembuatan'),
+            'fs.statusenabled',
+            'fs.dibuat as nik_dibuat',
+            'us1.name as nama_dibuat',
+            'us1.position as jabatan_dibuat',
+            'fs.diperiksa as nik_diperiksa',
+            'us2.name as nama_diperiksa',
+            'us2.position as jabatan_diperiksa',
+        )
+        ->where('fs.statusenabled', true)
+        ->where('fs.uuid', $uuid)->first();
+
+        if($fs == null){
+            return redirect()->back()->with('info', 'Maaf, data tidak ditemukan');
+        }else {
+            $item = $fs;
+
+            $qrTempFolder = storage_path('app/public/qr-temp');
+            if (!File::exists($qrTempFolder)) {
+                File::makeDirectory($qrTempFolder, 0755, true);
+            }
+
+            if ($item->verified_dibuat != null) {
+                $fileName = 'verified_dibuat' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(150)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_dibuat)]), $filePath);
+
+                $item->verified_dibuat = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_dibuat = null;
+            }
+            if ($item->verified_diperiksa != null) {
+                $fileName = 'verified_diperiksa' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(250)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_diperiksa)]), $filePath);
+
+                $item->verified_diperiksa = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_diperiksa = null;
+            }
+
+        }
+
+        return view('inspeksi.fuel-skid.cetak', compact('fs'));
     }
 }

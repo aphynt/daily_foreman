@@ -126,7 +126,8 @@ class ObservasiBankController extends Controller
                 ->orWhere('bank.petugas2', $user->nik)
                 ->orWhere('bank.petugas3', $user->nik)
                 ->orWhere('bank.petugas4', $user->nik)
-                ->orWhere('bank.petugas5', $user->nik);
+                ->orWhere('bank.petugas5', $user->nik)
+                ->orWhere('bank.pengawas1', $user->nik);
 
             if ($isSR && !is_null($user->departemen_id)) {
                 $query->orWhere('us.departemen_id', $user->departemen_id)
