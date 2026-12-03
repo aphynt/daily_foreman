@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 
 class WhatsAppController extends Controller
 {
@@ -44,29 +45,46 @@ class WhatsAppController extends Controller
     {
         $apiKey = 'whatspp-ok';
         $url = 'http://124.158.168.198:3000/api/wa/send-image';
+
         try {
-            $imagePath = $image;
-            if (!file_exists($imagePath)) {
+
+            if (empty($image)) {
                 return [
                     'status' => 'error',
-                    'message' => 'File gambar tidak ditemukan'
+                    'message' => 'URL gambar tidak tersedia'
                 ];
             }
+            $imagePath = parse_url($image, PHP_URL_PATH);
+            $imagePath = preg_replace('#^/storage/#', '', $imagePath);
+
+            $disk = Storage::disk('production_public');
+
+            if (!$disk->exists($imagePath)) {
+                return [
+                    'status' => 'error',
+                    'message' => 'File gambar tidak ditemukan di Storage',
+                    'path' => $imagePath
+                ];
+            }
+
+            $imageContents = $disk->get($imagePath);
             $response = Http::withHeaders([
                 'X-API-Key' => $apiKey,
             ])
             ->attach(
                 'photo',
-                file_get_contents($imagePath),
+                $imageContents,
                 basename($imagePath)
             )
             ->post($url, [
                 'number' => $number,
                 'caption' => $message ?? '',
             ]);
+
             if ($response->successful()) {
                 return $response->json();
             }
+
             return [
                 'status' => 'error',
                 'message' => 'Gagal mengirim gambar',
@@ -74,7 +92,7 @@ class WhatsAppController extends Controller
                 'details' => $response->body()
             ];
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             return [
                 'status' => 'error',
                 'message' => 'Terjadi kesalahan saat menghubungi API',
@@ -82,5 +100,6 @@ class WhatsAppController extends Controller
             ];
         }
     }
+
 
 }
