@@ -759,44 +759,61 @@
                                     </div>
                                 @endif
                             </div>
-                            <div class="col-sm-6">
-                                <div class="border rounded p-3">
-                                    <h6>Dibuat</h6>
+                            <div class="col-12">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Nama Inspektor</th>
+                                                <th>NIK</th>
+                                                <th>Jabatan</th>
+                                                <th>Tertanda</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="text-center">
+                                            <tr>
+                                                <td>1</td>
+                                                <td>{{ $fs->nama_inspektor1 }}</td>
+                                                <td>{{ $fs->nik_inspektor1 }}</td>
+                                                <td>{{ $fs->jabatan_inspektor1 }}</td>
+                                                <td><img src="{{ $fs->verified_inspektor1 }}" style="max-width: 70px;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>{{ $fs->nama_inspektor2 }}</td>
+                                                <td>{{ $fs->nik_inspektor2 }}</td>
+                                                <td>{{ $fs->jabatan_inspektor2 }}</td>
+                                                <td><img src="{{ $fs->verified_inspektor2 }}" style="max-width: 70px;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>{{ $fs->nama_inspektor3 }}</td>
+                                                <td>{{ $fs->nik_inspektor3 }}</td>
+                                                <td>{{ $fs->jabatan_inspektor3 }}</td>
+                                                <td><img src="{{ $fs->verified_inspektor3 }}" style="max-width: 70px;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>{{ $fs->nama_inspektor4 }}</td>
+                                                <td>{{ $fs->nik_inspektor4 }}</td>
+                                                <td>{{ $fs->jabatan_inspektor4 }}</td>
+                                                <td><img src="{{ $fs->verified_inspektor4 }}" style="max-width: 70px;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>5</td>
+                                                <td>{{ $fs->inspektor5 }}</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td><img src="{{ $fs->verified_inspektor5 }}" style="max-width: 70px;"></td>
+                                            </tr>
+                                        </tbody>
 
-                                    @if ($fs->verified_dibuat)
-                                        <h5>
-                                            <img src="{{ $fs->verified_dibuat }}" style="max-width: 70px;">
-                                        </h5>
-                                    @endif
 
-                                    <h5>{{ $fs->nama_dibuat ?? '.......................' }}</h5>
-
-                                    @if ($fs->catatan_verified_dibuat)
-                                        <p>
-                                            <img src="{{ asset('dashboard/assets/images/widget/writing.png') }}" alt="">
-                                            : {{ $fs->catatan_verified_dibuat }}
-                                        </p>
-                                    @endif
+                                    </table>
                                 </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="border rounded p-3">
-                                    <h6>Diperiksa</h6>
-
-                                    @if ($fs->verified_diperiksa)
-                                        <h5>
-                                            <img src="{{ $fs->verified_diperiksa }}" style="max-width: 70px;">
-                                        </h5>
-                                    @endif
-
-                                    <h5>{{ $fs->nama_diperiksa ?? '.......................' }}</h5>
-
-                                    @if ($fs->catatan_verified_diperiksa)
-                                        <p>
-                                            <img src="{{ asset('dashboard/assets/images/widget/writing.png') }}" alt="">
-                                            : {{ $fs->catatan_verified_diperiksa }}
-                                        </p>
-                                    @endif
+                                <div class="text-start">
+                                    <hr class="mb-2 mt-1 border-secondary border-opacity-50">
                                 </div>
                             </div>
                             <div class="card-body p-3">

@@ -816,32 +816,18 @@
         </table>
         Catatan:
         <p class="mb-0">{!! $fs->additional_notes !!}</p>
-        <table style="width: 100%; text-align: center; border-spacing: 10px;">
+        <table class="point-table inspection-table" style="margin-top: 12px;">
+            <thead><tr><th>No</th><th>Nama Inspektor</th><th>NIK</th><th>Jabatan</th><th>Tertanda</th></tr></thead>
             <tbody>
-                <tr>
-                    <td class="noborder nobg">Dibuat</td>
-                    <td class="noborder nobg">Diperiksa</td>
-                </tr>
-                <tr>
-                    <td class="noborder nobg">@if ($fs->verified_dibuat != null)<img src="{{ $fs->verified_dibuat }}" style="max-width: 70px;">@endif</td>
-                    <td class="noborder nobg">@if ($fs->verified_diperiksa != null)<img src="{{ $fs->verified_diperiksa }}" style="max-width: 70px;">@endif</td>
-                </tr>
-                <tr>
-                    <td class="noborder nobg">{{ $fs->nama_dibuat ? $fs->nama_dibuat : '.......................' }}</td>
-                    <td class="noborder nobg">{{ $fs->nama_diperiksa ? $fs->nama_diperiksa : '.......................' }}</td>
-                </tr>
-                <tr style="font-size:8pt;">
-                    <td class="noborder nobg">
-                        {!! $fs->catatan_verified_dibuat != null
-                            ? '<img src="' . asset("dashboard/assets/images/widget/writing.png") . '" alt="">: ' . $fs->catatan_verified_dibuat
-                            : '' !!}
-                    </td>
-                    <td class="noborder nobg">
-                        {!! $fs->catatan_verified_diperiksa != null
-                            ? '<img src="' . asset("dashboard/assets/images/widget/writing.png") . '" alt="">: ' . $fs->catatan_verified_diperiksa
-                            : '' !!}
-                    </td>
-                </tr>
+                @for ($i = 1; $i <= 5; $i++)
+                    <tr>
+                        <td class="center">{{ $i }}</td>
+                        <td>{{ $i === 5 ? ($fs->inspektor5 ?? '-') : data_get($fs, 'nama_inspektor'.$i, '-') }}</td>
+                        <td class="center">{{ $i === 5 ? '-' : data_get($fs, 'nik_inspektor'.$i, '-') }}</td>
+                        <td>{{ $i === 5 ? '-' : data_get($fs, 'jabatan_inspektor'.$i, '-') }}</td>
+                        <td class="center">@if (data_get($fs, 'verified_inspektor'.$i))<img src="{{ data_get($fs, 'verified_inspektor'.$i) }}" style="max-width: 70px; max-height: 55px;">@endif</td>
+                    </tr>
+                @endfor
             </tbody>
         </table>
     </div>

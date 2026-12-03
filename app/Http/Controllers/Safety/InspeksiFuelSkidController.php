@@ -46,8 +46,10 @@ class InspeksiFuelSkidController extends Controller
 
         $baseQuery = DB::table('se_inspeksi_fuelskid as fs')
         ->leftJoin('users as us', 'fs.pic', '=', 'us.id')
-        ->leftJoin('users as us1', 'fs.dibuat', '=', 'us1.nik')
-        ->leftJoin('users as us2', 'fs.diperiksa', '=', 'us2.nik')
+        ->leftJoin('users as us1', 'fs.inspektor1', '=', 'us1.nik')
+        ->leftJoin('users as us2', 'fs.inspektor2', '=', 'us2.nik')
+        ->leftJoin('users as us3', 'fs.inspektor3', '=', 'us3.nik')
+        ->leftJoin('users as us4', 'fs.inspektor4', '=', 'us4.nik')
         ->select(
             'fs.id',
             'fs.uuid',
@@ -56,12 +58,14 @@ class InspeksiFuelSkidController extends Controller
             'us.nik as nik_pic',
             DB::raw('CONVERT(varchar, fs.created_at, 120) as tanggal_pembuatan'),
             'fs.statusenabled',
-            'fs.dibuat as nik_dibuat',
-            'us1.name as nama_dibuat',
-            'fs.verified_dibuat',
-            'fs.diperiksa as nik_diperiksa',
-            'us2.name as nama_diperiksa',
-            'fs.verified_diperiksa',
+            'fs.inspektor1 as nik_inspektor1',
+            'us1.name as nama_inspektor1',
+            'fs.inspektor2 as nik_inspektor2',
+            'us2.name as nama_inspektor2',
+            'fs.inspektor3 as nik_inspektor3',
+            'us3.name as nama_inspektor3',
+            'fs.inspektor4 as nik_inspektor4',
+            'us4.name as nama_inspektor4',
             'fs.lokasi',
             'fs.nomor_tangki',
             'fs.kapasitas_tangki',
@@ -129,6 +133,22 @@ class InspeksiFuelSkidController extends Controller
                 'uuid'              => (string) Uuid::uuid4(),
                 'pic'               => Auth::user()->id,
                 'statusenabled'     => true,
+
+                'inspektor1'                 => $data['inspektor1'] ?? null,
+                'verified_inspektor1'        => Auth::user()->nik,
+                'date_verified_inspektor1'   => Carbon::now(),
+                'inspektor2'                 => $data['inspektor2'] ?? null,
+                'verified_inspektor2'        => $data['inspektor2'] ?? null,
+                'date_verified_inspektor2'   => Carbon::now(),
+                'inspektor3'                 => $data['inspektor3'] ?? null,
+                'verified_inspektor3'        => $data['inspektor3'] ?? null,
+                'date_verified_inspektor3'   => Carbon::now(),
+                'inspektor4'                 => $data['inspektor4'] ?? null,
+                'verified_inspektor4'        => $data['inspektor4'] ?? null,
+                'date_verified_inspektor4'   => Carbon::now(),
+                'inspektor5'                 => $data['inspektor5'] ?? null,
+                'verified_inspektor5'        => $data['inspektor5'] ?? null,
+                'date_verified_inspektor5'   => Carbon::now(),
 
                 'lokasi'            => $data['lokasi'] ?? null,
                 'nomor_tangki'      => $data['nomor_tangki'] ?? null,
@@ -378,15 +398,6 @@ class InspeksiFuelSkidController extends Controller
 
                 'additional_notes' => $data['additional_notes'] ?? null,
 
-                'dibuat'                   => $data['dibuat'] ?? null,
-                'verified_dibuat'          => $data['dibuat'] ?? null,
-                'catatan_verified_dibuat'  => $data['catatan_verified_dibuat'] ?? null,
-                'date_verified_dibuat'     => Carbon::now(),
-
-                'diperiksa'                    => $data['diperiksa'] ?? null,
-                'verified_diperiksa'           => $data['diperiksa'] ?? null,
-                'catatan_verified_diperiksa'   => $data['catatan_verified_diperiksa'] ?? null,
-                'date_verified_diperiksa'      => $data['date_verified_diperiksa'] ?? null,
                 'dokumentasi_1' => $dokumentasi['dokumentasi_1'],
                 'dokumentasi_2' => $dokumentasi['dokumentasi_2'],
 
@@ -420,8 +431,10 @@ class InspeksiFuelSkidController extends Controller
     {
         $fs = DB::table('se_inspeksi_fuelskid as fs')
         ->leftJoin('users as us', 'fs.pic', '=', 'us.id')
-        ->leftJoin('users as us1', 'fs.dibuat', '=', 'us1.nik')
-        ->leftJoin('users as us2', 'fs.diperiksa', '=', 'us2.nik')
+        ->leftJoin('users as us1', 'fs.inspektor1', '=', 'us1.nik')
+        ->leftJoin('users as us2', 'fs.inspektor2', '=', 'us2.nik')
+        ->leftJoin('users as us3', 'fs.inspektor3', '=', 'us3.nik')
+        ->leftJoin('users as us4', 'fs.inspektor4', '=', 'us4.nik')
         ->select(
             'fs.*',
             'fs.pic as pic_id',
@@ -429,12 +442,19 @@ class InspeksiFuelSkidController extends Controller
             'us.nik as nik_pic',
             DB::raw('CONVERT(varchar, fs.created_at, 120) as tanggal_pembuatan'),
             'fs.statusenabled',
-            'fs.dibuat as nik_dibuat',
-            'us1.name as nama_dibuat',
-            'us1.position as jabatan_dibuat',
-            'fs.diperiksa as nik_diperiksa',
-            'us2.name as nama_diperiksa',
-            'us2.position as jabatan_diperiksa',
+            'fs.inspektor1 as nik_inspektor1',
+            'us1.name as nama_inspektor1',
+            'us1.position as jabatan_inspektor1',
+            'fs.inspektor2 as nik_inspektor2',
+            'us2.name as nama_inspektor2',
+            'us2.position as jabatan_inspektor2',
+            'fs.inspektor3 as nik_inspektor3',
+            'us3.name as nama_inspektor3',
+            'us3.position as jabatan_inspektor3',
+            'fs.inspektor4 as nik_inspektor4',
+            'us4.name as nama_inspektor4',
+            'fs.inspektor5',
+            'us4.position as jabatan_inspektor4',
         )
         ->where('fs.statusenabled', true)
         ->where('fs.uuid', $uuid)->first();
@@ -449,31 +469,66 @@ class InspeksiFuelSkidController extends Controller
                 File::makeDirectory($qrTempFolder, 0755, true);
             }
 
-            if ($item->verified_dibuat != null) {
-                $fileName = 'verified_dibuat' . $item->uuid . '.png';
+            if ($item->verified_inspektor1 != null) {
+                $fileName = 'verified_inspektor1' . $item->uuid . '.png';
                 $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
 
                 QrCode::size(150)
                     ->format('png')
-                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_dibuat)]), $filePath);
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor1)]), $filePath);
 
-                $item->verified_dibuat = asset('storage/qr-temp/' . $fileName);
+                $item->verified_inspektor1 = asset('storage/qr-temp/' . $fileName);
             } else {
-                $item->verified_dibuat = null;
+                $item->verified_inspektor1 = null;
             }
-            if ($item->verified_diperiksa != null) {
-                $fileName = 'verified_diperiksa' . $item->uuid . '.png';
+            if ($item->verified_inspektor2 != null) {
+                $fileName = 'verified_inspektor2' . $item->uuid . '.png';
                 $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
 
                 QrCode::size(250)
                     ->format('png')
-                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_diperiksa)]), $filePath);
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor2)]), $filePath);
 
-                $item->verified_diperiksa = asset('storage/qr-temp/' . $fileName);
+                $item->verified_inspektor2 = asset('storage/qr-temp/' . $fileName);
             } else {
-                $item->verified_diperiksa = null;
+                $item->verified_inspektor2 = null;
             }
+            if ($item->verified_inspektor3 != null) {
+                $fileName = 'verified_inspektor3' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
 
+                QrCode::size(350)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor3)]), $filePath);
+
+                $item->verified_inspektor3 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor3 = null;
+            }
+            if ($item->verified_inspektor4 != null) {
+                $fileName = 'verified_inspektor4' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(450)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor4)]), $filePath);
+
+                $item->verified_inspektor4 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor4 = null;
+            }
+            if ($item->verified_inspektor5 != null) {
+                $fileName = 'verified_inspektor5' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(550)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor5)]), $filePath);
+
+                $item->verified_inspektor5 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor5 = null;
+            }
         }
 
         return view('inspeksi.fuel-skid.preview', compact('fs'));
@@ -483,8 +538,10 @@ class InspeksiFuelSkidController extends Controller
     {
         $fs = DB::table('se_inspeksi_fuelskid as fs')
         ->leftJoin('users as us', 'fs.pic', '=', 'us.id')
-        ->leftJoin('users as us1', 'fs.dibuat', '=', 'us1.nik')
-        ->leftJoin('users as us2', 'fs.diperiksa', '=', 'us2.nik')
+        ->leftJoin('users as us1', 'fs.inspektor1', '=', 'us1.nik')
+        ->leftJoin('users as us2', 'fs.inspektor2', '=', 'us2.nik')
+        ->leftJoin('users as us3', 'fs.inspektor3', '=', 'us3.nik')
+        ->leftJoin('users as us4', 'fs.inspektor4', '=', 'us4.nik')
         ->select(
             'fs.*',
             'fs.pic as pic_id',
@@ -492,12 +549,20 @@ class InspeksiFuelSkidController extends Controller
             'us.nik as nik_pic',
             DB::raw('CONVERT(varchar, fs.created_at, 120) as tanggal_pembuatan'),
             'fs.statusenabled',
-            'fs.dibuat as nik_dibuat',
-            'us1.name as nama_dibuat',
-            'us1.position as jabatan_dibuat',
-            'fs.diperiksa as nik_diperiksa',
-            'us2.name as nama_diperiksa',
-            'us2.position as jabatan_diperiksa',
+            'fs.statusenabled',
+            'fs.inspektor1 as nik_inspektor1',
+            'us1.name as nama_inspektor1',
+            'us1.position as jabatan_inspektor1',
+            'fs.inspektor2 as nik_inspektor2',
+            'us2.name as nama_inspektor2',
+            'us2.position as jabatan_inspektor2',
+            'fs.inspektor3 as nik_inspektor3',
+            'us3.name as nama_inspektor3',
+            'us3.position as jabatan_inspektor3',
+            'fs.inspektor4 as nik_inspektor4',
+            'us4.name as nama_inspektor4',
+            'fs.inspektor5',
+            'us4.position as jabatan_inspektor4',
         )
         ->where('fs.statusenabled', true)
         ->where('fs.uuid', $uuid)->first();
@@ -512,31 +577,66 @@ class InspeksiFuelSkidController extends Controller
                 File::makeDirectory($qrTempFolder, 0755, true);
             }
 
-            if ($item->verified_dibuat != null) {
-                $fileName = 'verified_dibuat' . $item->uuid . '.png';
+            if ($item->verified_inspektor1 != null) {
+                $fileName = 'verified_inspektor1' . $item->uuid . '.png';
                 $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
 
                 QrCode::size(150)
                     ->format('png')
-                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_dibuat)]), $filePath);
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor1)]), $filePath);
 
-                $item->verified_dibuat = asset('storage/qr-temp/' . $fileName);
+                $item->verified_inspektor1 = asset('storage/qr-temp/' . $fileName);
             } else {
-                $item->verified_dibuat = null;
+                $item->verified_inspektor1 = null;
             }
-            if ($item->verified_diperiksa != null) {
-                $fileName = 'verified_diperiksa' . $item->uuid . '.png';
+            if ($item->verified_inspektor2 != null) {
+                $fileName = 'verified_inspektor2' . $item->uuid . '.png';
                 $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
 
                 QrCode::size(250)
                     ->format('png')
-                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_diperiksa)]), $filePath);
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor2)]), $filePath);
 
-                $item->verified_diperiksa = asset('storage/qr-temp/' . $fileName);
+                $item->verified_inspektor2 = asset('storage/qr-temp/' . $fileName);
             } else {
-                $item->verified_diperiksa = null;
+                $item->verified_inspektor2 = null;
             }
+            if ($item->verified_inspektor3 != null) {
+                $fileName = 'verified_inspektor3' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
 
+                QrCode::size(350)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor3)]), $filePath);
+
+                $item->verified_inspektor3 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor3 = null;
+            }
+            if ($item->verified_inspektor4 != null) {
+                $fileName = 'verified_inspektor4' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(450)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor4)]), $filePath);
+
+                $item->verified_inspektor4 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor4 = null;
+            }
+            if ($item->verified_inspektor5 != null) {
+                $fileName = 'verified_inspektor5' . $item->uuid . '.png';
+                $filePath = $qrTempFolder . DIRECTORY_SEPARATOR . $fileName;
+
+                QrCode::size(550)
+                    ->format('png')
+                    ->generate(route('verified.index', ['encodedNik' => base64_encode($item->verified_inspektor5)]), $filePath);
+
+                $item->verified_inspektor5 = asset('storage/qr-temp/' . $fileName);
+            } else {
+                $item->verified_inspektor5 = null;
+            }
         }
 
         return view('inspeksi.fuel-skid.cetak', compact('fs'));

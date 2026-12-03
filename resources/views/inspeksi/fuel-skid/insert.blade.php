@@ -1091,29 +1091,67 @@
 
                                 <hr>
                                 <div class="row mb-3">
+
+                                    {{-- INSPEKTOR 1 --}}
                                     <div class="col-md-12 col-12 px-2 py-2">
-                                        <label>Dibuat Oleh</label>
-                                        <select class="form-control form-control-sm" name="dibuat" data-trigger required>
+                                        <label>Inspektor 1</label>
+                                        <select class="form-control form-control-sm" name="inspektor1" required>
                                             <option value="{{ Auth::user()->nik }}" selected>{{ Auth::user()->name }} ({{ Auth::user()->nik }})</option>
                                             @foreach ($users['inspektor'] as $inspektor)
                                                 <option value="{{ $inspektor->nik }}"
-                                                    {{ old('dibuat') == $inspektor->nik ? 'selected' : '' }}>
+                                                    {{ old('inspektor1') == $inspektor->nik ? 'selected' : '' }}>
                                                     {{ $inspektor->name }} ({{ $inspektor->nik }})
                                                 </option>
                                             @endforeach
                                         </select>
                                     </div>
+
+                                    {{-- INSPEKTOR 2 --}}
                                     <div class="col-md-12 col-12 px-2 py-2">
-                                        <label>Diperiksa Oleh</label>
-                                        <select class="form-control form-control-sm" name="diperiksa" data-trigger>
+                                        <label>Inspektor 2</label>
+                                        <select class="form-control form-control-sm" name="inspektor2" data-trigger>
                                             <option value="" disabled selected></option>
                                             @foreach ($users['inspektor'] as $inspektor)
                                                 <option value="{{ $inspektor->nik }}"
-                                                    {{ old('diperiksa') == $inspektor->nik ? 'selected' : '' }}>
+                                                    {{ old('inspektor2') == $inspektor->nik ? 'selected' : '' }}>
                                                     {{ $inspektor->name }} ({{ $inspektor->nik }})
                                                 </option>
                                             @endforeach
                                         </select>
+                                    </div>
+
+                                    {{-- INSPEKTOR 3 --}}
+                                    <div class="col-md-12 col-12 px-2 py-2">
+                                        <label>Inspektor 3</label>
+                                        <select class="form-control form-control-sm" name="inspektor3" data-trigger>
+                                            <option value="" disabled selected></option>
+                                            @foreach ($users['inspektor'] as $inspektor)
+                                                <option value="{{ $inspektor->nik }}"
+                                                    {{ old('inspektor3') == $inspektor->nik ? 'selected' : '' }}>
+                                                    {{ $inspektor->name }} ({{ $inspektor->nik }})
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    {{-- INSPEKTOR 4 --}}
+                                    <div class="col-md-12 col-12 px-2 py-2">
+                                        <label>Inspektor 4</label>
+                                        <select class="form-control form-control-sm" name="inspektor4" data-trigger>
+                                            <option value="" disabled selected></option>
+                                            @foreach ($users['inspektor'] as $inspektor)
+                                                <option value="{{ $inspektor->nik }}"
+                                                    {{ old('inspektor4') == $inspektor->nik ? 'selected' : '' }}>
+                                                    {{ $inspektor->name }} ({{ $inspektor->nik }})
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    {{-- INSPEKTOR 5 --}}
+                                    <div class="col-md-12 col-12 px-2 py-2">
+                                        <label>Inspektor 5</label>
+                                        <input type="text" name="inspektor5" class="form-control form-control-sm">
                                     </div>
 
                                 </div>

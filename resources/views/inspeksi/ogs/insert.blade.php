@@ -1048,7 +1048,7 @@
                                     {{-- INSPEKTOR 2 --}}
                                     <div class="col-md-12 col-12 px-2 py-2">
                                         <label>Inspektor 2</label>
-                                        <select class="form-control form-control-sm" name="inspektor2">
+                                        <select class="form-control form-control-sm" name="inspektor2" data-trigger>
                                             <option value="" disabled selected></option>
                                             @foreach ($users['inspektor'] as $inspektor)
                                                 <option value="{{ $inspektor->nik }}"
@@ -1062,7 +1062,7 @@
                                     {{-- INSPEKTOR 3 --}}
                                     <div class="col-md-12 col-12 px-2 py-2">
                                         <label>Inspektor 3</label>
-                                        <select class="form-control form-control-sm" name="inspektor3">
+                                        <select class="form-control form-control-sm" name="inspektor3" data-trigger>
                                             <option value="" disabled selected></option>
                                             @foreach ($users['inspektor'] as $inspektor)
                                                 <option value="{{ $inspektor->nik }}"
@@ -1076,7 +1076,7 @@
                                     {{-- INSPEKTOR 4 --}}
                                     <div class="col-md-12 col-12 px-2 py-2">
                                         <label>Inspektor 4</label>
-                                        <select class="form-control form-control-sm" name="inspektor4">
+                                        <select class="form-control form-control-sm" name="inspektor4" data-trigger>
                                             <option value="" disabled selected></option>
                                             @foreach ($users['inspektor'] as $inspektor)
                                                 <option value="{{ $inspektor->nik }}"
