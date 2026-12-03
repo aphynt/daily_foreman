@@ -85,10 +85,13 @@ class InspeksiFuelSkidController extends Controller
         if (!in_array($user->nik, $nikBypass)) {
             $baseQuery->where(function ($query) use ($user) {
                 $query->where('fs.pic', $user->id)
-                    ->orWhere('fs.dibuat', $user->nik)
-                    ->orWhere('fs.diperiksa', $user->nik);
+                    ->orWhere('fs.inspektor1', $user->nik)
+                    ->orWhere('fs.inspektor2', $user->nik)
+                    ->orWhere('fs.inspektor3', $user->nik)
+                    ->orWhere('fs.inspektor4', $user->nik);
             });
         }
+
         $fs = $baseQuery->get();
 
 
