@@ -329,6 +329,7 @@ MSG;
                 'temuan' => $request->temuan,
                 'tindak_lanjut' => $request->tindakLanjut,
                 'risiko' => $request->risiko,
+                'level' => $request->level,
                 'tingkat_risiko' => $request->tingkatRisiko,
                 'kategori_bahaya' => $request->kategoriBahaya,
                 'type_bahaya' => $request->typeBahaya,
