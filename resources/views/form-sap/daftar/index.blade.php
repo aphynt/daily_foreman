@@ -139,6 +139,116 @@
         white-space: pre-wrap;
     }
 
+    @media (max-width: 767.98px) {
+
+        /* Susunan utama header */
+        .page-header .mb-3 {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 12px !important;
+        }
+
+        /* Filter memenuhi lebar layar */
+        .page-header .mb-3 > div:first-child {
+            width: 100% !important;
+        }
+
+        .page-header .mb-3 > div:first-child form {
+            width: 100% !important;
+        }
+
+        /* Susunan input filter */
+        #pc-datepicker-8 {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            gap: 7px;
+            width: 100%;
+        }
+
+        #pc-datepicker-8 .form-control {
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            min-height: 40px;
+            border-radius: 6px !important;
+            font-size: 13px;
+            padding: 7px 9px;
+        }
+
+        /* Tanggal */
+        #pc-datepicker-8 input[name="rangeStart"] {
+            grid-column: 1;
+        }
+
+        #pc-datepicker-8 .input-group-text {
+            grid-column: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 5px;
+            font-size: 12px;
+            background: transparent;
+            border: none;
+        }
+
+        #pc-datepicker-8 input[name="rangeEnd"] {
+            grid-column: 3;
+        }
+
+        /* Level dan Status */
+        #pc-datepicker-8 select[name="level"] {
+            grid-column: 1;
+        }
+
+        #pc-datepicker-8 select[name="status"] {
+            grid-column: 2 / 4;
+        }
+
+        /* Pencarian */
+        #pc-datepicker-8 input[name="search"] {
+            grid-column: 1 / 4;
+        }
+
+        /* Tombol Tampilkan */
+        #pc-datepicker-8 button[type="submit"]:not([name="export"]) {
+            grid-column: 1 / 3;
+            width: 100%;
+            min-height: 40px;
+            border-radius: 6px !important;
+            font-size: 13px;
+        }
+
+        /* Tombol Download */
+        #pc-datepicker-8 button[name="export"] {
+            grid-column: 3;
+            width: 100%;
+            min-height: 40px;
+            border-radius: 6px !important;
+            font-size: 13px;
+        }
+
+        /* Tombol navigasi */
+        .page-header .mb-3 > div:last-child {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+        }
+
+        .page-header .mb-3 > div:last-child a {
+            flex: 1;
+            text-align: center;
+        }
+
+        .page-header .mb-3 > div:last-child .badge {
+            display: block;
+            width: 100%;
+            padding: 11px 5px !important;
+            font-size: 12px !important;
+        }
+    }
+
+
 </style>
 
 <section class="pc-container">
@@ -156,8 +266,6 @@
 
                     <div class="col-12">
                         <div class="mb-3 d-flex flex-wrap flex-md-nowrap align-items-center justify-content-between gap-2">
-
-                            {{-- FILTER TANGGAL --}}
                             <div class="d-flex align-items-center">
                                 <form action="" method="GET">
                                     <div class="input-group input-group-sm" id="pc-datepicker-8">
@@ -180,6 +288,28 @@
                                             style="max-width:160px"
                                             id="range-end">
 
+                                        {{-- Filter Level --}}
+                                        <select name="level" class="form-control" style="max-width:110px">
+                                            <option value="">All Level</option>
+                                            @foreach ([1, 2, 3, 4] as $level)
+                                                <option value="{{ $level }}"
+                                                    {{ request('level') == $level ? 'selected' : '' }}>
+                                                    Level {{ $level }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+
+                                        {{-- Filter Status --}}
+                                        <select name="status" class="form-control" style="max-width:120px">
+                                            <option value="">All Status</option>
+                                            <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>
+                                                Open
+                                            </option>
+                                            <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>
+                                                Close
+                                            </option>
+                                        </select>
+
                                         <input type="text"
                                             class="form-control"
                                             name="search"
@@ -192,7 +322,10 @@
                                         </button>
 
                                         @php
-                                            $akses = json_decode(\App\Models\RefConf::where('id', 36)->value('value') ?? '[]', true) ?: [];
+                                            $akses = json_decode(
+                                                \App\Models\RefConf::where('id', 36)->value('value') ?? '[]',
+                                                true
+                                            ) ?: [];
                                         @endphp
 
                                         @if(in_array(Auth::user()->role, ['ADMIN', 'MANAGEMENT']) || in_array(Auth::user()->nik, $akses))
@@ -204,6 +337,7 @@
                                     </div>
                                 </form>
                             </div>
+
 
                             {{-- ACTION BUTTON --}}
                             <div class="d-flex flex-wrap gap-2">
@@ -408,6 +542,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 </section>
 

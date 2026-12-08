@@ -620,6 +620,12 @@ MSG;
             });
         }
 
+        // Filter Level
+        if ($request->filled('level')) {
+            $report->where('sr.level', $request->level);
+        }
+
+        // Filter Status
         if ($request->filled('status')) {
             $report->where('sr.is_finish', $request->status);
         }
