@@ -264,12 +264,26 @@
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label">Upload Foto Temuan:</label>
-                                    <input type="file" class="form-control" name="dokumentasi_1" accept="image/*" required/>
+                                    <input
+                                        type="file"
+                                        class="form-control"
+                                        name="dokumentasi_1"
+                                        accept=".jpg,.jpeg,.png,.webp"
+                                        required
+                                    />
+                                    <small class="text-muted">Format yang diizinkan: JPG, JPEG, PNG, WEBP.</small>
                                 </div>
+
                                 <div class="mb-3">
                                     <label class="form-label">Upload Foto Temuan (Posisi yang Berbeda):</label>
-                                    <p>(jika ada)</p>
-                                    <input type="file" class="form-control" name="dokumentasi_2" accept="image/*"  />
+                                    <p class="text-muted mb-1">(Jika ada)</p>
+                                    <input
+                                        type="file"
+                                        class="form-control"
+                                        name="dokumentasi_2"
+                                        accept=".jpg,.jpeg,.png,.webp"
+                                    />
+                                    <small class="text-muted">Format yang diizinkan: JPG, JPEG, PNG, WEBP.</small>
                                 </div>
                             </div>
                             <hr>

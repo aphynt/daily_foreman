@@ -228,6 +228,18 @@ return [
             'collation' => 'utf8_unicode_ci',
             'prefix'   => '',
         ],
+
+        'family_day' => [
+            'driver'   => 'sqlsrv',
+            'host'     => '10.72.4.117',
+            'port'     => '1433',
+            'database' => 'FAMILY_DAY',
+            'username' => 'IT001',
+            'password' => 'sims@1234',
+            'charset'  => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix'   => '',
+        ],
     ],
 
     /*

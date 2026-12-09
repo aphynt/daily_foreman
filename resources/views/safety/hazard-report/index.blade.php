@@ -221,10 +221,10 @@
 
                                         @php
                                             $akses = json_decode(\App\Models\RefConf::where('id', 36)->value('value') ?? '[]', true) ?: [];
+                                            $aksesComplainGA = json_decode(\App\Models\RefConf::where('id', 39)->value('value') ?? '[]', true) ?: [];
                                         @endphp
 
                                         @if(Auth::user()->id == 3 || in_array(Auth::user()->nik, $akses))
-
                                             <button
                                                 type="submit"
                                                 name="export"
@@ -234,6 +234,13 @@
                                                 <i class="fas fa-download"></i>
                                                 <span>Download</span>
                                             </button>
+                                        @endif
+                                        @if(Auth::user()->id == 3 || in_array(Auth::user()->nik, $aksesComplainGA))
+                                        <a href="{{ route('hazard-report.riwayat-ga') }}"
+                                            class="btn btn-danger btn-sm d-inline-flex align-items-center justify-content-center gap-1 px-2">
+                                                <i class="fas fa-history"></i>
+                                                Complain Fasilitas GA
+                                            </a>
                                         @endif
                                         @if(Auth::user()->id == 3)
                                             <button
@@ -254,6 +261,7 @@
                                             </button>
                                             @include('safety.hazard-report.modal.recycle-bin')
                                         @endif
+                                        
                                     </div>
                                 </form>
                             </div>
@@ -294,7 +302,7 @@
                     type="search"
                     name="keyword"
                     class="form-control"
-                    placeholder="🔍 Cari No. Inspeksi, Departemen, Bahaya..."
+                    placeholder="🔍 Cari No. Hazard, Departemen, Bahaya..."
                     value="{{ request('keyword') }}">
 
                 <div class="input-group mb-2" id="mobile-datepicker">
@@ -404,7 +412,7 @@
                                 <div class="row">
 
                                     <div class="col-12 mb-3">
-                                        <div class="info-label">No. Inspeksi</div>
+                                        <div class="info-label">No. Hazard</div>
                                         <div class="info-value">{{ $item->no_inspeksi ?? '-' }}</div>
                                     </div>
 
@@ -475,7 +483,7 @@
                                 <thead style="text-align: center; vertical-align: middle;">
                                     <tr>
                                         <th>No</th>
-                                        <th>No. Inspeksi</th>
+                                        <th>No. Hazard</th>
                                         <th>Tanggal Pelaporan</th>
                                         <th>Waktu</th>
                                         <th>Shift</th>

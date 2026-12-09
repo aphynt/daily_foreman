@@ -144,7 +144,7 @@
 
                             <th width="60">No</th>
 
-                            <th width="180">No. Inspeksi</th>
+                            <th width="180">No. Hazard</th>
 
                             <th width="120">Tanggal</th>
 

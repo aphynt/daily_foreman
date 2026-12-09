@@ -262,6 +262,8 @@ Route::group(['middleware' => ['auth']], function(){
     Route::get('/hazard-report/close/{uuid}', [HazardReportController::class, 'closeHazard'])->name('hazard-report.close');
     Route::post('/hazard-report/verifySCC', [HazardReportController::class, 'verifySCC'])->name('hazard-report.verify.scc');
     Route::post('/hazard-report/restore/{uuid}', [HazardReportController::class, 'restore'])->name('hazard-report.restore');
+    Route::get('/hazard-report/riwayat-ga', [HazardReportController::class, 'riwayatGa'])->name('hazard-report.riwayat-ga');
+    Route::get('/hazard-report/riwayat-ga/{uuid}', [HazardReportController::class, 'showRiwayatGa'])->name('hazard-report.riwayat-ga.show');
 
     //Laporan Kata Sandi
     Route::get('/laporan-kata-sandi/index', [LaporanKataSandiController::class, 'index'])->name('laporan-kata-sandi.index');

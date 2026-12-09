@@ -192,6 +192,157 @@ class HazardReportController extends Controller
         return view('safety.hazard-report.index', compact('hazard', 'deletedHazard', 'totalDeleted', 'departemen'));
     }
 
+
+    public function riwayatGa(Request $request)
+    {
+        $hazard = DB::table('se_hazard_report as hz')
+            ->leftJoin('users as us2', 'hz.pelapor', 'us2.nik')
+            ->leftJoin('users as us3', 'hz.scc', 'us3.nik')
+            ->leftJoin('ref_shift as sh', 'hz.shift', 'sh.id')
+            ->leftJoin('ref_departemen as dep', 'hz.departemen', 'dep.id')
+            ->select(
+                'hz.id',
+                'hz.uuid',
+                'hz.no_inspeksi',
+                'hz.tanggal_pelaporan',
+                'hz.perusahaan',
+                'hz.departemen',
+                'dep.keterangan as nama_departemen',
+                'sh.keterangan as shift',
+                'hz.lokasi',
+                'hz.bahaya',
+                'hz.status',
+                'hz.statusenabled',
+                'hz.verified_scc',
+                'hz.catatan_verified_scc',
+                'hz.verified_datetime_scc',
+                'hz.pelapor as nik_pelapor',
+                'us2.name as nama_pelapor',
+                'hz.scc as nik_scc',
+                'us3.name as nama_scc',
+                'hz.deleted_by'
+            )
+            // ->where('hz.departemen', 4)
+            ->where('hz.catatan_verified_scc', 'LIKE', '%complain fasilitas GA%')
+            ->where(function ($query) {
+                $query->where('hz.verified_scc', 'reject')
+                    ->orWhere('hz.statusenabled', false);
+            });
+
+        if ($request->filled('jenis')) {
+            if ($request->jenis == 'reject') {
+                $hazard->where('hz.verified_scc', 'reject');
+            } elseif ($request->jenis == 'deleted') {
+                $hazard->where('hz.statusenabled', false);
+            }
+        }
+
+        if ($request->filled('keyword')) {
+            $keyword = trim($request->keyword);
+
+            $hazard->where(function ($query) use ($keyword) {
+                $query->where('hz.no_inspeksi', 'like', "%{$keyword}%")
+                    ->orWhere('us2.name', 'like', "%{$keyword}%")
+                    ->orWhere('hz.pelapor', 'like', "%{$keyword}%")
+                    ->orWhere('hz.lokasi', 'like', "%{$keyword}%")
+                    ->orWhere('hz.bahaya', 'like', "%{$keyword}%")
+                    ->orWhere('hz.perusahaan', 'like', "%{$keyword}%");
+            });
+        }
+
+        $totalReject = (clone $hazard)
+            ->where('hz.verified_scc', 'reject')
+            ->count();
+
+        $totalDeleted = (clone $hazard)
+            ->where('hz.statusenabled', false)
+            ->count();
+
+        $hazard = $hazard
+            ->orderByDesc('hz.tanggal_pelaporan')
+            ->paginate(25)
+            ->withQueryString();
+
+        return view(
+            'safety.hazard-report.riwayat-ga',
+            compact('hazard', 'totalReject', 'totalDeleted')
+        );
+    }
+
+    public function showRiwayatGa($uuid)
+    {
+
+        $data = DB::table('se_hazard_report as hz')
+            ->leftJoin('users as us1', 'hz.pic', 'us1.id')
+            ->leftJoin('users as us2', 'hz.pelapor', 'us2.nik')
+            ->leftJoin('users as us3', 'hz.scc', 'us3.nik')
+            ->leftJoin('users as us4', 'hz.penerima', 'us4.nik')
+            ->leftJoin('ref_shift as sh', 'hz.shift', 'sh.id')
+            ->leftJoin('ref_departemen as dep', 'hz.departemen', 'dep.id')
+            ->leftJoin('ref_departemen as dep2', 'us2.departemen_id', 'dep2.id')
+            ->select(
+                'hz.id',
+                'hz.uuid',
+                'us1.nik as pic_nik',
+                'us1.name as pic_name',
+                'hz.statusenabled',
+                'hz.no_inspeksi',
+                'hz.kepada',
+                'hz.shift as shift_id',
+                'sh.keterangan as shift',
+                'hz.perusahaan',
+                'hz.departemen',
+                'dep.keterangan as nama_departemen',
+                'dep2.keterangan as nama_departemen_pelapor',
+                'hz.tanggal_pelaporan',
+                'hz.lokasi',
+                'hz.bahaya',
+                'hz.risiko',
+                'hz.tindakan_perbaikan',
+                'hz.tingkat_risiko',
+                'hz.kategori_bahaya',
+                'hz.type_bahaya',
+                'hz.pengendalian_awal',
+                'hz.status',
+                'hz.dokumentasi_1',
+                'hz.dokumentasi_2',
+                'hz.pelapor as nik_pelapor',
+                'us2.name as nama_pelapor',
+                'hz.scc as nik_scc',
+                'us3.name as nama_scc',
+                'hz.verified_scc',
+                'hz.catatan_verified_scc',
+                'hz.verified_datetime_scc',
+                'hz.penerima as nik_penerima',
+                'us4.name as nama_penerima',
+                'hz.verified_penerima',
+                'hz.catatan_verified_penerima',
+                'hz.verified_datetime_penerima',
+                'hz.created_at',
+                'hz.dokumentasi_perbaikan_1',
+                'hz.dokumentasi_perbaikan_2',
+                'hz.detail_temuan'
+            )
+            // ->where('hz.departemen', 4)
+            ->where('hz.uuid', $uuid)
+            ->where(function ($query) {
+                $query->where(function ($activeReject) {
+                    $activeReject->where('hz.statusenabled', true)
+                                 ->where('hz.verified_scc', 'reject');
+                })->orWhere('hz.statusenabled', false);
+            })
+            ->first();
+
+        if (!$data) {
+            abort(404, 'Hazard Report tidak ditemukan.');
+        }
+
+        $fromRiwayatGa = true;
+
+        return view('safety.hazard-report.show', compact('data', 'fromRiwayatGa'));
+    }
+
+
     public function insert()
     {
         $shift = Shift::where('statusenabled', true)->get();
@@ -216,6 +367,14 @@ class HazardReportController extends Controller
     public function post(Request $request)
     {
         DB::beginTransaction();
+
+        $request->validate([
+            'dokumentasi_1' => 'required|image|mimes:jpg,jpeg,png,webp',
+            'dokumentasi_2' => 'nullable|image|mimes:jpg,jpeg,png,webp',
+        ], [
+            'dokumentasi_1.mimes' => 'Foto temuan harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'dokumentasi_2.mimes' => 'Foto temuan harus berformat JPG, JPEG, PNG, atau WEBP.',
+        ]);
 
         try {
             $dokumentasi_1 = null;
@@ -784,6 +943,47 @@ class HazardReportController extends Controller
                 $updateData['catatan_verified_scc'] = $request->catatan_verified_scc;
                 $updateData['scc'] = Auth::user()->nik;
                 $updateData['verified_datetime_scc'] = Carbon::now();
+
+                $waController = new WhatsAppController();
+                $pelapor = DB::connection('family_day')
+                        ->table('FAMILY_DAY_REGISTRATIONS')
+                        ->where('nik', $data->pelapor)
+                        ->first(['nik', 'nama', 'whatsapp']);
+
+                if ($pelapor && !empty($pelapor->whatsapp)) {
+
+                    $verificationNumber = $pelapor->whatsapp;
+
+                    $hazardReportMessage = <<<MSG
+                    《HAZARD REPORT - REJECTED》
+
+                    Yth. $pelapor->nama,
+
+                    No. Laporan : $data->no_inspeksi
+
+                    Laporan Hazard Report yang Anda sampaikan belum dapat diterima karena belum memenuhi persyaratan pelaporan
+
+                    Mohon untuk memeriksa kembali catatan atau alasan penolakan yang telah dicantumkan pada laporan Anda sebagai bahan perbaikan
+
+                    Terima kasih atas kepedulian, partisipasi, dan kontribusi Anda dalam mendukung terciptanya lingkungan kerja yang aman dan selamat
+
+                    _Salam Safety_
+                    _Pesan ini dikirim secara otomatis oleh sistem Daily Foreman. Mohon tidak membalas pesan ini._
+                    MSG;
+
+                    $verificationWaResult = $waController->sendMessageImage($verificationNumber, $hazardReportMessage, $dokumentasi_1);
+
+                    FacadesLog::info('WA Send Result Verification', [
+                        'number' => $verificationNumber,
+                        'result' => $verificationWaResult
+                    ]);
+
+                } else {
+                    FacadesLog::warning('WhatsApp pelapor tidak ditemukan di FAMILY DAY', [
+                        'nik' => $data->pelapor,
+                        'no_inspeksi' => $data->no_inspeksi
+                    ]);
+                }
             }
 
             $data->update($updateData);
