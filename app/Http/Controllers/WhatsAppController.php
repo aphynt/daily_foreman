@@ -44,7 +44,7 @@ class WhatsAppController extends Controller
     public function sendMessageImage($number, $message, $image)
     {
         $apiKey = 'whatspp-ok';
-        $url = 'http://10.72.4.208:3000/api/wa/send-image';
+        $url = 'http://124.158.168.198:3000/api/wa/send-image';
 
         try {
 
