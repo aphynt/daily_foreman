@@ -8,43 +8,48 @@ use Illuminate\Support\Facades\Storage;
 class WhatsAppController extends Controller
 {
 
+
     public function sendMessage($number, $message)
     {
-        $apiKey = 'DoapL3e58i7xSyX8hYG22SuQNrVjB8';
-        $url = 'https://wa.ahmadfadillah.my.id/send-message';
-        $params = [
-            'api_key' => $apiKey,
-            'sender' => config('app.senderwhatsapp'),
-            'number' => $number,
-            'message' => $message,
-        ];
+        $apiKey = 'whatspp-ok';
+        $url = 'https://wa2.ahmadfadillah.my.id/api/wa/send-text';
 
         try {
-            $response = Http::post($url, $params);
+            $response = Http::timeout(60)
+                ->withHeaders([
+                    'X-API-Key' => $apiKey,
+                ])
+                ->post($url, [
+                    'number' => $number,
+                    'message' => $message,
+                ]);
 
             if ($response->successful()) {
                 return $response->json();
-            } else {
-                return [
-                    'status' => 'error',
-                    'message' => 'Gagal mengirim pesan',
-                    'details' => $response->body()
-                ];
             }
+
+            return [
+                'status' => 'error',
+                'message' => 'Gagal mengirim pesan WhatsApp',
+                'http_code' => $response->status(),
+                'details' => $response->body(),
+            ];
+
         } catch (\Exception $e) {
             return [
                 'status' => 'error',
-                'message' => 'Terjadi kesalahan saat menghubungi API',
-                'error' => $e->getMessage()
+                'message' => 'Terjadi kesalahan saat menghubungi WA-Blast API',
+                'error' => $e->getMessage(),
             ];
         }
     }
 
 
+
     public function sendMessageImage($number, $message, $image)
     {
         $apiKey = 'whatspp-ok';
-        $url = 'http://124.158.168.198:3000/api/wa/send-image';
+        $url = 'https://wa2.ahmadfadillah.my.id/api/wa/send-image';
 
         try {
 
