@@ -781,6 +781,61 @@
     </div>
 </div>
 
+<div id="followUpModal" class="dig-modal">
+    <div class="dig-modal-box" style="max-width:520px;text-align:left;">
+
+        <div class="dig-modal-icon error">
+            !
+        </div>
+
+        <div class="dig-modal-title text-center">
+            TEMUAN MATERIAL KERAS
+        </div>
+
+        <div class="dig-modal-text text-center">
+            Average Digging Time melebihi 20 detik.
+            Mohon isi tindak lanjut atas temuan ini.
+        </div>
+
+        <div class="dig-modal-info">
+            <div>
+                <span>KATEGORI</span>
+                <b>MATERIAL KERAS</b>
+            </div>
+            <div>
+                <span>AVERAGE DIGGING TIME</span>
+                <b id="followUpAverage">-</b>
+            </div>
+        </div>
+
+        <label class="form-label">
+            Tindak Lanjut <span class="required">*</span>
+        </label>
+
+        <textarea
+            id="tindakLanjutInput"
+            class="form-control"
+            rows="5"
+            maxlength="2000"
+            placeholder="Jelaskan tindak lanjut atau tindakan perbaikan yang dilakukan..."
+            style="padding:12px;resize:vertical;"
+        ></textarea>
+
+        <div id="followUpError"
+             style="color:#c43b34;font-size:12px;margin-top:5px;">
+        </div>
+
+        <button
+            type="button"
+            id="btnSaveFollowUp"
+            class="dig-modal-button"
+            style="margin-top:18px;">
+            SIMPAN TINDAK LANJUT
+        </button>
+
+    </div>
+</div>
+
 <div id="errorModal" class="dig-modal">
     <div class="dig-modal-box">
 
@@ -1048,6 +1103,8 @@
     window.addEventListener('beforeunload',saveDraft);
     restoreDraft();
 
+    let pendingSessionId = null;
+
     document.getElementById('btnSave').addEventListener('click', async function () {
             if (passes.length === 0) {
                 showValidationToastAll(['Data digging time belum ada']);
@@ -1181,15 +1238,20 @@
                 }
                 clearDraft();
 
-                showSuccessModal(
-                    result.data.kategori,
-                    result.data.average
-                );
+                pendingSessionId = result.data.id;
+                if (result.data.needs_follow_up) {
+                    document.getElementById('followUpAverage').textContent = result.data.average + ' detik';
+                    document.getElementById('followUpModal').classList.add('show');
 
-
-                setTimeout(() => {
-                    window.location.href = "{{ route('diggibility') }}";
-                }, 3000);
+                } else {
+                    showSuccessModal(
+                        result.data.kategori,
+                        result.data.average
+                    );
+                    setTimeout(() => {
+                        window.location.href = "{{ route('diggibility') }}";
+                    }, 3000);
+                }
 
             } catch (error) {
                 console.error(error);
@@ -1201,7 +1263,6 @@
             } finally {
                 button.disabled = false;
                 button.innerHTML = '➤ &nbsp; SIMPAN DATA AKHIR';
-                resetForm();
             }
         });
 
@@ -1215,8 +1276,6 @@
             timerInterval = null;
         }
         document.getElementById('diggingForm').reset();
-        document.getElementById('operator_fit').value = 'Ya';
-        document.getElementById('kinerja_operator_rendah').value = 'Tidak';
         document.getElementById('passTableBody').innerHTML = `
             <tr>
                 <td colspan="2" class="text-center" style="color:#94a3b8">
@@ -1249,7 +1308,6 @@
 
         timerDisplay.textContent = '00:00.00';
         btnDigging.disabled = false;
-        btnStop.disabled = true;
     }
 
     function showSuccessModal(kategori, average)
@@ -1417,5 +1475,89 @@
 
         return true;
     }
+
+    document.getElementById('btnSaveFollowUp')
+    .addEventListener('click', async function () {
+
+        const input = document.getElementById('tindakLanjutInput');
+        const errorEl = document.getElementById('followUpError');
+        const button = this;
+
+        const tindakLanjut = input.value.trim();
+
+        errorEl.textContent = '';
+
+        if (button.disabled) return;
+
+        if (!tindakLanjut) {
+            errorEl.textContent = 'Tindak lanjut wajib diisi.';
+            input.focus();
+            return;
+        }
+
+        if (!pendingSessionId) {
+            errorEl.textContent = 'ID laporan tidak ditemukan.';
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'MENYIMPAN...';
+
+        try {
+
+            const url = "{{ route('diggibility.followup', ['id' => '__ID__']) }}"
+                .replace('__ID__', pendingSessionId);
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document
+                        .querySelector('meta[name="csrf-token"]')
+                        .getAttribute('content')
+                },
+                body: JSON.stringify({
+                    tindak_lanjut: tindakLanjut
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || 'Gagal menyimpan tindak lanjut.'
+                );
+            }
+
+            document.getElementById('followUpModal')
+                .classList.remove('show');
+
+            document.getElementById('successModal')
+                .classList.add('show');
+
+            document.getElementById('modalKategori').textContent =
+                'MATERIAL KERAS';
+
+            document.getElementById('modalAverage').textContent =
+                document.getElementById('followUpAverage').textContent;
+
+            resetForm();
+
+            setTimeout(() => {
+                window.location.href = "{{ route('diggibility') }}";
+            }, 3000);
+
+        } catch (error) {
+
+            errorEl.textContent = error.message;
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = 'SIMPAN TINDAK LANJUT';
+
+        }
+    });
 
 </script>

@@ -21,7 +21,7 @@ class SendKkhVerificationReminder extends Command
         /** @var \Illuminate\Cache\FileStore $fileCache */
         $fileCache = Cache::store('file')->getStore();
 
-        $lock = $fileCache->lock('kkh_verification_reminder_lock', 120);
+        $lock = $fileCache->lock('kkh_verification_reminder_lock', 900);
 
         if (!$lock->get()) {
             $this->info('Proses notifikasi KKH masih berjalan.');

@@ -903,7 +903,31 @@
             font-size: 16px;
         }
     }
-</style>
+
+    .report-followup-section {
+        margin-top: 18px;
+        border: 1px solid #e2b8a8;
+        background: #fff8f5;
+        padding: 14px 16px;
+        border-left: 4px solid #d97745;
+    }
+
+    .report-followup-title {
+        font-size: 12px;
+        font-weight: 800;
+        color: #a34b2c;
+        margin-bottom: 8px;
+        letter-spacing: .5px;
+    }
+
+    .report-followup-content {
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.6;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+    </style>
 
 <div class="pc-container">
     <div class="pc-content dig-page">
@@ -1263,6 +1287,14 @@
                 <span>Dibuat oleh: <b id="reportCreatedBy">-</b></span>
             </div>
 
+            <div id="reportFollowUp" class="report-followup-section" style="display:none;">
+                <div class="report-followup-title">
+                    TINDAK LANJUT
+                </div>
+
+                <div id="reportFollowUpContent" class="report-followup-content"></div>
+            </div>
+
             <div class="report-pass-section">
                 <div class="report-pass-title">
                     RINCIAN PASS
@@ -1364,6 +1396,16 @@
 
             document.getElementById('reportArea').textContent = d.keterangan_area || '-';
             document.getElementById('reportCreatedBy').textContent = d.nama_pic || '-';
+            const followUpSection = document.getElementById('reportFollowUp');
+            const followUpContent = document.getElementById('reportFollowUpContent');
+
+            if (d.tindak_lanjut && d.tindak_lanjut.trim() !== '') {
+                followUpContent.textContent = d.tindak_lanjut;
+                followUpSection.style.display = 'block';
+            } else {
+                followUpContent.textContent = '';
+                followUpSection.style.display = 'none';
+            }
             const passBody = document.getElementById('reportPassBody');
             passBody.innerHTML = '';
             if (d.passes && d.passes.length) {

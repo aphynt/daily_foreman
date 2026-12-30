@@ -359,6 +359,8 @@ class DiggibilityController extends Controller
                 $average
             );
             if ($kategori === null) {
+                DB::connection('sqlsrv')->rollBack();
+
                 return response()->json([
                     'success' => false,
                     'message' => 'Jenis material atau sisi area tidak valid.',
@@ -391,7 +393,9 @@ class DiggibilityController extends Controller
                 'total_passes' => $totalPasses,
                 'total_digging_time' => round($totalDiggingTime, 2),
                 'average_digging_time' => $average,
-                'status' => 'SUBMITTED',
+                'status' => (
+                    $kategori === 'MATERIAL KERAS' && $average > 20
+                ) ? 'PENDING_FOLLOW_UP' : 'SUBMITTED',
                 'deleted_by' => null,
                 'updated_by' => $userId,
                 'created_at' => now(),
@@ -415,18 +419,24 @@ class DiggibilityController extends Controller
 
             DB::connection('sqlsrv')->commit();
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Data digging time berhasil disimpan.',
-                'data' => [
-                    'id' => $session->id,
-                    'uuid' => $session->uuid,
-                    'kategori' => $kategori,
-                    'total_passes' => $totalPasses,
-                    'total_digging_time' => round($totalDiggingTime, 2),
-                    'average' => $average,
-                ],
-            ]);
+                $needsFollowUp = (
+                    $kategori === 'MATERIAL KERAS'
+                    && $average > 20
+                );
+
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Data digging time berhasil disimpan.',
+                    'data' => [
+                        'id' => $session->id,
+                        'uuid' => $session->uuid,
+                        'kategori' => $kategori,
+                        'total_passes' => $totalPasses,
+                        'total_digging_time' => round($totalDiggingTime, 2),
+                        'average' => $average,
+                        'needs_follow_up' => $needsFollowUp,
+                    ],
+                ]);
         } catch (\Throwable $e) {
             DB::connection('sqlsrv')->rollBack();
 
@@ -606,5 +616,45 @@ class DiggibilityController extends Controller
                 'error' => $e->getMessage()
             ], 500);
         }
+    }
+
+    public function saveFollowUp(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'tindak_lanjut' => 'required|string|max:2000',
+        ]);
+
+        $session = DiggibilityTimeSession::where('id', $id)
+            ->where('statusenabled', 1)
+            ->firstOrFail();
+
+        if (
+            $session->kategori !== 'MATERIAL KERAS' ||
+            (float) $session->average_digging_time <= 20
+        ) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Laporan tidak memerlukan tindak lanjut.',
+            ], 422);
+        }
+
+        if ($session->status !== 'PENDING_FOLLOW_UP') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Laporan sudah diproses atau tidak menunggu tindak lanjut.',
+            ], 422);
+        }
+
+        $session->forceFill([
+            'tindak_lanjut' => $validated['tindak_lanjut'],
+            'status' => 'COMPLETED',
+            'updated_by' => Auth::id(),
+            'updated_at' => now(),
+        ])->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Tindak lanjut berhasil disimpan.',
+        ]);
     }
 }

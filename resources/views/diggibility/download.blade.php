@@ -261,6 +261,29 @@
     font-size: 7.5pt;
     color: #64748b;
   }
+  .followup-box {
+    margin: 0 0 14px 0;
+    padding: 10px 12px;
+    border: 1px solid #e2b8a8;
+    border-left: 5px solid #d97706;
+    background-color: #fffbeb;
+}
+
+.followup-title {
+    font-size: 9pt;
+    font-weight: 800;
+    color: #b45309;
+    margin-bottom: 5px;
+    letter-spacing: .4px;
+}
+
+.followup-content {
+    font-size: 9pt;
+    color: #1e293b;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
 </style>
 </head>
 <body>
@@ -349,9 +372,20 @@
       </tr>
     </table>
 
+    {{-- TINDAK LANJUT --}}
+    @if(!empty($data->tindak_lanjut))
+        <div class="followup-box">
+            <div class="followup-title">
+                TINDAK LANJUT
+            </div>
+
+            <div class="followup-content">{{ $data->tindak_lanjut }}</div>
+        </div>
+    @endif
+
     <!-- Detail Section Header -->
     <div class="section-bar">
-      DETAIL {{ $data->total_passes }} PASSES DIGGING TIME
+        DETAIL {{ $data->total_passes }} PASSES DIGGING TIME
     </div>
 
     <!-- Passes Table -->

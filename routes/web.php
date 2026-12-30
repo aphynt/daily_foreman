@@ -1076,6 +1076,7 @@ Route::group(['middleware' => ['auth']], function(){
     Route::post('/diggibility/post', [DiggibilityController::class, 'post'])->name('diggibility.post');
     Route::get('/diggibility/show/{id}', [DiggibilityController::class, 'show'])->name('diggibility.show');
     Route::delete('/diggibility/destroy/{id}', [DiggibilityController::class, 'destroy'])->name('diggibility.destroy');
+    Route::post('/diggibility/{id}/follow-up', [DiggibilityController::class, 'saveFollowUp'])->name('diggibility.followup');
 
     // Log
     Route::get('/log/index', [LogController::class, 'index'])->name('log.index')->middleware('canAccess');

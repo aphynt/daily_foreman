@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'wa' => [
+        'url' => env('WA_URL'),
+        'key' => env('WA_KEY'),
+    ],
+
 ];

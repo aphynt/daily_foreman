@@ -10,5 +10,7 @@ Artisan::command('inspire', function () {
 
 
 Schedule::command('kkh:send-verification-reminder')
-    ->everyMinute()
-    ->withoutOverlapping();
+    ->dailyAt('09:00')
+    ->timezone('Asia/Makassar')
+    ->withoutOverlapping(15)
+    ->appendOutputTo(storage_path('logs/kkh-reminder.log'));
