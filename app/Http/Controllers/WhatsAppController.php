@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 class WhatsAppController extends Controller
@@ -67,9 +66,11 @@ class WhatsAppController extends Controller
 
     private function waClient()
     {
-        return Http::timeout(120)->withHeaders([
-            'x-api-key' => config('services.wa.key'),
-        ]);
+        return Http::timeout(120)
+            ->withoutVerifying()
+            ->withHeaders([
+                'x-api-key' => config('services.wa.key'),
+            ]);
     }
 
     private function waUrl(string $endpoint): string
@@ -77,23 +78,11 @@ class WhatsAppController extends Controller
         return rtrim(config('services.wa.url'), '/') . '/' . $endpoint;
     }
 
-
     private function waResult($response, string $errorMessage): array
     {
-        $body = $response->json();
-
-        if (
-            $response->successful() &&
-            is_array($body) &&
-            ($body['success'] ?? false) === true
-        ) {
-            return ['status' => true] + $body;
+        if ($response->successful() && $response->json('success') === true) {
+            return ['status' => true] + $response->json();
         }
-
-        Log::error('WhatsApp Gateway Error', [
-            'http_code' => $response->status(),
-            'response'  => $response->body(),
-        ]);
 
         return [
             'status'    => 'error',
@@ -102,5 +91,4 @@ class WhatsAppController extends Controller
             'details'   => $response->body(),
         ];
     }
-
 }
