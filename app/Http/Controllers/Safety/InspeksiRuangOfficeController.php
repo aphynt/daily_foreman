@@ -85,7 +85,6 @@ class InspeksiRuangOfficeController extends Controller
         if (!in_array($user->nik, $nikBypass)) {
             $baseQuery->where(function ($query) use ($user) {
                 $query->where('ro.pic', $user->id)
-                    ->orWhere('ro.penanggungjawab', $user->nik)
                     ->orWhere('ro.inspektor1', $user->nik)
                     ->orWhere('ro.inspektor2', $user->nik)
                     ->orWhere('ro.inspektor3', $user->nik)

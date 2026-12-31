@@ -110,7 +110,7 @@ class InspeksiAreaOfficeController extends Controller
         }
 
         $sp = $baseQuery->get();
-        
+
         return view('inspeksi.area-office.index', compact('sp'));
     }
 
@@ -167,7 +167,7 @@ class InspeksiAreaOfficeController extends Controller
                 }
             }
             $data = $request->all();
-             
+
             $dataToInsert = [
                 'uuid' => (string) Uuid::uuid4(),
                 'pic' => Auth::user()->id,
@@ -540,9 +540,9 @@ class InspeksiAreaOfficeController extends Controller
             } else {
                 $item->verified_inspektor8 = null;
             }
-            
+
         }
-        
+
 
         return view('inspeksi.area-office.preview', compact('sp'));
     }
@@ -711,9 +711,9 @@ class InspeksiAreaOfficeController extends Controller
             } else {
                 $item->verified_inspektor8 = null;
             }
-            
+
         }
-        
+
 
         return view('inspeksi.area-office.cetak', compact('sp'));
     }
